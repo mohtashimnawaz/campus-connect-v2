@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <>
       <CustomCursor />
-      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-black text-white overflow-hidden relative">
+      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-black text-white overflow-hidden relative pt-20">
         
         {/* Background Pattern */}
         <div className="absolute inset-0">

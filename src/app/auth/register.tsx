@@ -6,24 +6,18 @@ export default function Register() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const response = await fetch('/api/student/register', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, phone, password }),
       });
       const data = await response.json();
-      if (data.success) {
-        setMessage('Registration successful!');
-      } else {
-        setMessage('Registration failed. Please try again.');
-      }
+      setMessage(data.message);
     } catch (error) {
-      setMessage('Error occurred during registration.');
+      setMessage('Registration failed');
     }
   };
 

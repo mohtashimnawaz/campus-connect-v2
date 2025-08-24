@@ -6,27 +6,22 @@ export default function JobPost() {
   const [pay, setPay] = useState('');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const response = await fetch('/api/jobs', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, description, pay: parseInt(pay), vendor: 'Current Vendor' }),
       });
       const data = await response.json();
-      if (data.success) {
-        setMessage('Job posted successfully!');
-        setTitle('');
-        setDescription('');
-        setPay('');
-      } else {
-        setMessage('Failed to post job. Please try again.');
-      }
+      setMessage(data.message);
+      // Clear form
+      setTitle('');
+      setDescription('');
+      setPay('');
     } catch (error) {
-      setMessage('Error occurred while posting job.');
+      setMessage('Job posting failed');
     }
   };
 

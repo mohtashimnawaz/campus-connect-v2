@@ -5,24 +5,18 @@ export default function VendorLogin() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const response = await fetch('/api/vendor/login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emailOrPhone, password }),
       });
       const data = await response.json();
-      if (data.success) {
-        setMessage('Vendor login successful!');
-      } else {
-        setMessage('Invalid credentials. Please try again.');
-      }
+      setMessage(data.message);
     } catch (error) {
-      setMessage('Error occurred during login.');
+      setMessage('Login failed');
     }
   };
 
